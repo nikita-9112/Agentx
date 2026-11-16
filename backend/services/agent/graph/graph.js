@@ -1,0 +1,69 @@
+import { StateGraph } from "@langchain/langgraph";
+import { agentState } from "./state.js";
+import { routerAgent } from "./routerAgent";
+import { chatAgent } from "../agents/chat.agent";
+import { searchAgent } from "../agents/search.agent";
+import { pdfAgent } from "../agents/pdf.agent";
+import { pptAgent } from "../agents/ppt.agent";
+import { imgGenAgent } from "../agents/imageGen.agent";
+import { codingAgent } from "../agents/coding.agent.js";
+
+const workflow = new StateGraph(agentState)
+
+// node creation
+
+workflow.addNode("router",routerAgent)
+workflow.addNode("chat", chatAgent)
+workflow.addNode("search", searchAgent)
+workflow.addNode("pdf", pdfAgent)
+workflow.addNode("ppt", pptAgent)
+workflow.addNode("imgGen",imgGenAgent)
+workflow.addNode("coding", codingAgent)
+
+// edge creation
+
+workflow.addEdge("__start__", "router")
+workflow.addConditionalEdges("router", (state) =>{
+  switch (state.agent){
+    case "chat":
+      return "chat";
+  
+    case "search":
+      return "search";
+    
+    case "coding":
+      return "coding";
+    
+    case "pdf":
+      return "pdf";
+
+    case "ppt":
+      return "ppt";
+
+    case "imgGen":
+      return "imgGen";
+
+    default:
+      return "chat"
+  }
+},
+{
+  chat: "chat",
+  search: "search",
+  coding: "coding",
+  pdf: "pdf",
+  ppt: "ppt",
+  imgGen: "imgGen"
+})
+
+// for normal edges
+workflow.addEdge("chat","__end__")
+workflow.addEdge("search","chat")
+workflow.addEdge("coding","__end__")
+workflow.addEdge("ppt","__end__")
+workflow.addEdge("pdf","__end__")
+workflow.addEdge("imgGen","__end__")
+
+// compiling workflow
+
+export const graph = workflow.compile();
