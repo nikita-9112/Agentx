@@ -19,6 +19,6 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`auth is running on port ${port}`);
+  console.log(`chat is running on port ${port}`);
   connectDB();
 });

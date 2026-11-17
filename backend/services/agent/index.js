@@ -1,13 +1,14 @@
 import express from "express";
 import dotenv from "dotenv";
+dotenv.config();
 
 import connectDB from "./config/db.js";
 import router from "./routes/agent.router.js";
 
 
 
-dotenv.config();
-const port = process.env.PORT || 8003;
+
+const port = process.env.PORT 
 
 const app = express();
 
@@ -20,6 +21,6 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`auth is running on port ${port}`);
+  console.log(`agent is running on port ${port}`);
   connectDB();
 });

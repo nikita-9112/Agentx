@@ -1,11 +1,11 @@
 import { StateGraph } from "@langchain/langgraph";
 import { agentState } from "./state.js";
-import { routerAgent } from "./routerAgent";
-import { chatAgent } from "../agents/chat.agent";
-import { searchAgent } from "../agents/search.agent";
-import { pdfAgent } from "../agents/pdf.agent";
-import { pptAgent } from "../agents/ppt.agent";
-import { imgGenAgent } from "../agents/imageGen.agent";
+import { routerAgent } from "./routerAgent.js";
+import { chatAgent } from "../agents/chat.agent.js";
+import { searchAgent } from "../agents/search.agent.js";
+import { pdfAgent } from "../agents/pdf.agent.js";
+import { pptAgent } from "../agents/ppt.agent.js";
+import { imgGenAgent } from "../agents/imageGen.agent.js";
 import { codingAgent } from "../agents/coding.agent.js";
 
 const workflow = new StateGraph(agentState)

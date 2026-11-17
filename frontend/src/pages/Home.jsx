@@ -5,6 +5,9 @@ import { auth, googleProvider } from "../utils/firebase";
 import { api } from "../utils/axios";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../redux/userSlice";
+import Sidebar from "../components/Sidebar";
+import ChatArea from "../components/ChatArea";
+import Artifact from "../components/Artifact";
 
 const Home = () => {
   const [loading, setLoading] = useState(false);
@@ -22,6 +25,7 @@ const Home = () => {
       );
     
       dispatch(setUserData(response.data));
+    
     } catch (err) {
       console.error("Backend login error:", err);
       throw err;
@@ -64,19 +68,19 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080D1A] flex items-center justify-center px-4 py-10 relative overflow-hidden">
+    <div className="min-h-screen bg-[#080D1A] relative overflow-hidden text-white">
 
       {/* Background Decorations */} 
       {/* for blurred blue circle on top  left corner */}
-      <div className="absolute top-[-120px] left-[-100px] w-80 h-80 bg-blue-600/20 rounded-full blur-[100px]" />
+      <div className=" pointer-events-none absolute top-[-120px] left-[-100px] w-80 h-80 bg-blue-600/20 rounded-full blur-[100px]" />
 
  {/* for blurred blue circle on bottom  right corner */}
-      <div className="absolute bottom-[-100px] right-[-80px] w-80 h-80 bg-violet-600/20 rounded-full blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-[-100px] right-[-80px] w-80 h-80 bg-violet-600/20 rounded-full blur-[100px]" />
 
 
       {/* Main Card */}
-     {userData == null &&
-     <div className="relative w-full max-w-md bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl">
+     {!userData ?
+     <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 px-4 py-10  w-full max-w-md bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl ">
 
         {/* Logo */}
         <div className="flex justify-center mb-8">
@@ -175,7 +179,19 @@ const Home = () => {
           Your authentication is protected and secure.
         </div>
 
-      </div> 
+      </div>  
+      :
+      <div className="flex w-full h-screen overflow-hidden relative z-10">
+
+        <Sidebar />
+
+        <div className="flex-1 min-w-0 h-full overflow-hidden">
+          <ChatArea />
+        </div>
+
+        <Artifact />
+
+      </div>
     } 
       
 
