@@ -1,3 +1,53 @@
-export const routerAgent = async (params) =>{
+import { getModel } from "../config/llmModels"
+
+export const routerAgent = async (state) =>{
+
+  const llm =  getModel("router");
+  const prompt = `you are an agent router .
+  Available agents:
+  -chat
+  -search
+  -pdf
+  -ppt
+  -coding
+  -imgGen
   
+  Rules:
+  chat:
+  General conversation, explaination, learning, questions.
+  
+  search:
+  Current event, latest information, news, recent developments, internet lookup.
+  
+  coding:
+  Generate code, debug code, build project, architecture, API design.
+  
+  pdf:
+  Questions about generate PDFs, document context.
+  
+  ppt:
+  Questions about generate ppts
+
+  imgGen:
+  Generate image, create image
+  
+  Return only one word:
+  
+  chat
+  search
+  coding
+  ppt
+  pdf
+  imgGen
+  
+  User Query: ${state.prompt}
+  `
+
+  const response = await llm.invoke(prompt)
+  console.log(response);
+  
+  return {
+    ...state, 
+    agent : response.content.trim().toLowerCase()
+  }
 }

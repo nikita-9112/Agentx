@@ -1,7 +1,8 @@
 import { Annotation } from "@langchain/langgraph";
 
 export const agentState = Annotation.Root({
-  "promt":Annotation(),
+  prompt:Annotation(),
   aiResponse: Annotation(),
-  agent: Annotation()
+  agent: Annotation(),
+  conversationId:Annotation()
 })

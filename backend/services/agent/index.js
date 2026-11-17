@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
+import router from "./routes/agent.router.js";
 
 
 
@@ -13,7 +14,7 @@ const app = express();
 app.use(express.json());
 
 
-
+app.use("/", router);
 app.get("/", (req, res) => {
   res.send("Hello from chat servicess");
 });
