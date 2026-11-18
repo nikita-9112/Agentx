@@ -7,9 +7,17 @@ export const chatAgent = async (state) =>{
 
   const history = await getMemory(state.conversationId);
 
+  const searchContext = state.searchResults?
+  `web search results: ${JSON.stringify(state.searchResults)} Answer the user using only the above search results.`:""
+
 
   const systemPrompt= `
   you are an intelligent AI assistant.
+  ${searchContext}
+
+  if searchContext exists:
+  - use search results to answer.
+  - do not mention internal tools.
 
  roles : 
  - for simple questions, greetings, and short queries, respond naturally in plain text.

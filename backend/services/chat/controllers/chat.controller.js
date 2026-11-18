@@ -48,11 +48,13 @@ export const getConversations = async (req,res) =>{
 
 export const saveMessage = async (req,res) =>{
   try{
-    const {conversationId, role, content} = req.body;
+    const {conversationId, role, content, images, artifacts} = req.body;
     const message = await Message.create({
       conversationId,
       content,
-      role
+      role,
+      images,
+      artifacts
     })
     return res.status(200).json(message);
   }catch(err){

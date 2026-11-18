@@ -44,8 +44,15 @@ const MessageList = () => {
               >
                 {s}
               </button>
+
             ))}
           </div>
+
+          {/* {messages?.map((msg, i) =>(
+            <div className="space-y-5" >
+              <MessageBubble role={msg?.role} content={msg?.content} images={msg?.images || []} />
+            </div>
+          ))} */}
         </div>
       ) : (
         <div className="space-y-5">
@@ -54,6 +61,7 @@ const MessageList = () => {
               <MessageBubble
                 role={msg.role}
                 content={msg.content}
+                images={msg?.images || []}
               />
             </div>
           ))}

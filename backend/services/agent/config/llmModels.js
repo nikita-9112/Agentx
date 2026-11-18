@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { ChatGroq } from "@langchain/groq";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 
 const groq = new ChatGroq({
   model: "openai/gpt-oss-120b",
@@ -7,6 +8,13 @@ const groq = new ChatGroq({
   maxTokens: undefined,
   maxRetries: 2,
 })
+
+
+const gemini = new ChatGoogleGenerativeAI({
+  model: "gemini-3.8-flash",
+  temperature: 0,
+  // apiKey: process.env.GOOGLE_API_KEY
+});
 
 export const getModel = async(agent) =>{
   
@@ -16,7 +24,7 @@ export const getModel = async(agent) =>{
       return groq;
 
     case "coding":
-      return groq;
+      return gemini;
 
     default:
       return groq;

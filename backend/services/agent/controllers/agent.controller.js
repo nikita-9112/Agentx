@@ -22,17 +22,21 @@ export const agent = async (req,res) =>{
       agent
     })
 
-
-   const response =  result.aiResponse;
+// saving user message in redix
    await addMessage({conversationId, role:"user",content:prompt})
-    
+  // saving ai message in mongo db
    await axios.post(`${process.env.CHAT_SERVICE_URL}/save-message`,{
-    conversationId, role:"assistant", content:response
+    conversationId, role:"assistant", content:result?.aiResponse, images:result?.images, artifacts: result?.artifacts
   });
+// saving ai message in redix
+  await addMessage({conversationId, role:"assistant",content:result.aiResponse})
 
-  await addMessage({conversationId, role:"assistant",content:response})
-
-   return res.status(200).json({data: `${response}`});
+  // returning response
+   return res.status(200).json({
+    answer: result?.aiResponse,
+    images: result?.images ,
+    artifacts : result?.artifacts
+  });
 
   }catch(err){
     console.log(`save message error: ${err}`);

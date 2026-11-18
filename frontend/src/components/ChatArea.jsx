@@ -24,7 +24,7 @@ const ChatArea = () =>{
     getMsg();
   }, [selectedConversation?._id])
   return(
-    <div className="flex flex-1 flex-col h-full border border-white text-white">
+    <div className="flex flex-1 flex-col h-full border border-white/10 text-white min-w-0">
         <NavBar/>
         <MessageList/>
         <ChatInput/>

@@ -2,7 +2,7 @@ import { Code2, FileText, Globe2, ImageIcon, MessageSquare, Mic, Paperclip, Pres
 import { useState } from "react";
 import sendMessage from "../apiConfig/sendMessage";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessage, setMessages } from "../redux/messageSlice";
+import { addMessage } from "../redux/messageSlice";
 import {createConversation} from "../apiConfig/createConversation.js";
 import { addConversation, setConversationTitle, setSelectConversation } from "../redux/conversationSlice";
 import { updateConversation } from "../apiConfig/updateConversation.js";
@@ -44,14 +44,16 @@ const ChatInput = () =>{
          content:value.trim()
         }));
         setValue("");
-        const {data} = await sendMessage(payload);
+        const data = await sendMessage(payload);
       
-
-          // 3. Add AI response to Redux
+        console.log(`ai response in forntend : ${data}`);
+          // 3. Add AI response to Redux 
         if (data) {
           dispatch(addMessage({
             role: "assistant",
-            content: data
+            content: data?.answer,
+            images: data?.images
+
           }));
         }
       }catch(err){
