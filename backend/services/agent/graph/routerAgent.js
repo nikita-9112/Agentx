@@ -43,11 +43,11 @@ export const routerAgent = async (state) =>{
   User Query: ${state.prompt}
   `
 
-  const response = await llm.invoke(prompt)
+  const response =  (await llm).invoke;
   console.log(response);
   
   return {
     ...state, 
-    agent : response.content.trim().toLowerCase()
+    agent : response.content
   }
 }

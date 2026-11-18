@@ -17,7 +17,7 @@ app.use(express.json());
 
 app.use("/", router);
 app.get("/", (req, res) => {
-  res.send("Hello from chat servicess");
+  res.send("Hello from agent servicess");
 });
 
 app.listen(port, () => {

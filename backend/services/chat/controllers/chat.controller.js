@@ -59,10 +59,12 @@ export const saveMessage = async (req,res) =>{
 }
 export const getMessages = async (req,res) =>{
   try{
-    const {conversationId} = req.params.conversationId;
+    const conversationId = req.params.conversationId;
+
     const messages = await Message.find({
       conversationId
-    }).sort({createdAt: -1})
+    })
+  
 
     return res.status(200).json(messages);
   }catch(err){
