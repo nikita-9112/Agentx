@@ -10,6 +10,7 @@ export const createConversation = async (req,res) =>{
       userId: userId
     })
    
+    console.log(conversation);
     return res.status(200).json(conversation);
   }catch(err){
     console.error(err);
@@ -36,6 +37,7 @@ export const getConversations = async (req,res) =>{
       userId: userId
     }).sort({updatedAt: -1})
     
+    console.log(conversations);
     return res.status(200).json(conversations);
 
   }catch(err){

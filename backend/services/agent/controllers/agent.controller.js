@@ -6,7 +6,7 @@ import { addMessage } from "../config/memory.js";
 export const agent = async (req,res) =>{
 
   try{
-    const {prompt, conversationId} = req.body;
+    const {prompt, conversationId, agent} = req.body;
 
     // store message in database
     await axios.post(`${process.env.CHAT_SERVICE_URL}/save-message`,{
@@ -18,7 +18,8 @@ export const agent = async (req,res) =>{
     // invoke graph 
     const result = await graph.invoke({
       prompt,
-      conversationId
+      conversationId,
+      agent
     })
 
 

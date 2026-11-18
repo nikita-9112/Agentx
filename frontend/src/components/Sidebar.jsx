@@ -61,19 +61,26 @@ const Sidebar = () => {
 
 
   // Create new conversation
-  const handleCreateConversation = async () => {
+  // const handleCreateConversation = async () => {
 
-    try {
-      const data = await createConversation();
+  //   try {
+  //     const data = await createConversation();
 
-      if (data) {
-        dispatch(addConversation(data));
-        dispatch(setSelectConversation(data));
-      }
+  //     if (data) {
+  //       dispatch(addConversation(data));
+  //       dispatch(setSelectConversation(data));
+  //     }
 
-    } catch (error) {
-      console.error("Failed to create conversation:", error);
-    }
+  //   } catch (error) {
+  //     console.error("Failed to create conversation:", error);
+  //   }
+
+  // };
+  const handleCreateConversation =  () => {
+
+  
+        dispatch(setSelectConversation(null));
+  
 
   };
 
@@ -244,6 +251,7 @@ const Sidebar = () => {
         <div className="flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none]">
 
           {conversations.map(conv => {
+            console.log(conversations);
 
             const isActive =
               selectedConversation?._id === conv._id;
@@ -282,7 +290,7 @@ const Sidebar = () => {
                       : "text-slate-300"
                   }`}
                 >
-                  {conv.title || "New Chat"}
+                  {conv?.title || "new Chat"}
                 </span>
 
               </button>

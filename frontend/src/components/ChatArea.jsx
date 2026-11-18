@@ -14,6 +14,7 @@ const ChatArea = () =>{
     const getMsg = async () =>{
 
       if(selectedConversation){
+       if(selectedConversation.title === "New Chat")  return;
         const {data} = await getMessages(selectedConversation?._id);
         console.log(data);
         dispatch(setMessages(data))
@@ -21,7 +22,7 @@ const ChatArea = () =>{
       
     }
     getMsg();
-  }, [selectedConversation])
+  }, [selectedConversation?._id])
   return(
     <div className="flex flex-1 flex-col h-full border border-white text-white">
         <NavBar/>
