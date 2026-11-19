@@ -77,11 +77,7 @@ const Sidebar = () => {
 
   // };
   const handleCreateConversation =  () => {
-
-  
-        dispatch(setSelectConversation(null));
-  
-
+    dispatch(setSelectConversation(null));
   };
 
 
@@ -197,7 +193,6 @@ const Sidebar = () => {
             type="button"
             className={`${iconButton} relative z-50 cursor-pointer`}
             onClick={() => {
-              console.log("Collapse clicked");
               setCollapsed(true);
             }}
             title="Collapse sidebar"
@@ -251,7 +246,6 @@ const Sidebar = () => {
         <div className="flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none]">
 
           {conversations.map(conv => {
-            console.log(conversations);
 
             const isActive =
               selectedConversation?._id === conv._id;

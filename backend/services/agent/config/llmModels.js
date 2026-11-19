@@ -11,7 +11,7 @@ const groq = new ChatGroq({
 
 
 const gemini = new ChatGoogleGenerativeAI({
-  model: "gemini-3.8-flash",
+  model: "gemini-3-flash-preview",
   temperature: 0,
   // apiKey: process.env.GOOGLE_API_KEY
 });

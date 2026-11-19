@@ -4,7 +4,7 @@ import ChatInput from "./ChatInput";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import getMessages from "../apiConfig/getMessage";
-import { setMessages } from "../redux/messageSlice";
+import { setArtifacts, setMessages } from "../redux/messageSlice";
 
 const ChatArea = () =>{
   const {selectedConversation} = useSelector(state => state.conversation)
@@ -18,6 +18,10 @@ const ChatArea = () =>{
         const {data} = await getMessages(selectedConversation?._id);
         console.log(data);
         dispatch(setMessages(data))
+        const latestArtifactMessage = [...data].reverse().find(msg => msg.artifacts && msg.artifacts.length >0);
+
+        console.log(latestArtifactMessage);
+        dispatch(setArtifacts(latestArtifactMessage.artifacts || []))
       }
       
     }

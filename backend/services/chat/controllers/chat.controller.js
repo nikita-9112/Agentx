@@ -58,6 +58,7 @@ export const saveMessage = async (req,res) =>{
     })
     return res.status(200).json(message);
   }catch(err){
+    console.log(`inside save- message controller : the error is ${err}`);
     return res.status(500).json({message: "can't save this message"});
   }
 }
