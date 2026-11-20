@@ -134,6 +134,15 @@ const MessageBubble = ({role,content, images}) =>{
             )
             },
 
+          img:({src})=>{
+            if(!src) return null;
+
+            return(
+              <img src={src} loading="lazy" onError={(e) => e.currentTarget.remove()} onClick={() => setLightBox(src)}
+              className="w-40 h-28 rounded-xl object-cover border border-white/10 cursor-zoom-in hover:opacity-90 transition"/>
+            )
+          }
+
         }}>
         {content}
         </Markdown>

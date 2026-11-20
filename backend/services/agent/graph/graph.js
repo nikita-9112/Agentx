@@ -26,24 +26,31 @@ workflow.addEdge("__start__", "router")
 workflow.addConditionalEdges("router", (state) =>{
   switch (state.agent){
     case "chat":
+      console.log( ` graph invoke the chat agent`);
       return "chat";
   
     case "search":
+      console.log( ` graph invoke the search agent`);
       return "search";
     
     case "coding":
+      console.log( ` graph invoke the coding agent`);
       return "coding";
     
     case "pdf":
+      console.log( ` graph invoke the pdf agent`);
       return "pdf";
 
     case "ppt":
+      console.log( ` graph invoke the ppt agent`);
       return "ppt";
 
     case "imgGen":
+      console.log( ` graph invoke the image gen agent`);
       return "imgGen";
 
     default:
+      console.log( ` graph invoke the default agent`);
       return "chat"
   }
 },

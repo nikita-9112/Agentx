@@ -44,6 +44,7 @@ const ChatInput = () =>{
          content:value.trim()
         }));
         setValue("");
+        
         const data = await sendMessage(payload);
       
         console.log(`ai response in forntend : ${data}`);
@@ -78,7 +79,7 @@ console.log("Artifacts count:", data?.artifacts?.length);
     {id:"coding", icon: Code2, label: "Coding"},
     {id:"pdf", icon: FileText, label: "PDF"},
     {id:"ppt", icon: Presentation, label: "PPT"},
-    {id:"image", icon: ImageIcon, label: "Image"},
+    {id:"imgGen", icon: ImageIcon, label: "Image"},
     {id:"search", icon: Globe2, label: "Search"},
 
   ]

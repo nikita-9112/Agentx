@@ -10,5 +10,5 @@ export const getFromS3 = async({filename, expiresIn=600}) =>{
       Bucket:process.env.AWS_BUCKET_NAME
     }),
     {expiresIn}
-  )
-}
+  );
+};

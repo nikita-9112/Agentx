@@ -11,7 +11,7 @@ import { validateProject } from "./validateProject.js";
 
 export const codingAgent = async (state) => {
   try {
-    console.log("Coding Agent Started");
+
 
     // 1. Get the required models
     const intentLLM = await getModel("intent"); // give as normal llm
