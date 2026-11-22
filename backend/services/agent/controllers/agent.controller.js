@@ -11,6 +11,7 @@ export const agent = async (req,res) =>{
 
     const {prompt, conversationId, agent} = req.body;
     const file = req.file;
+    console.log(`file form req.file : ${file}`);
 
     // store message in database
     await axios.post(`${process.env.CHAT_SERVICE_URL}/save-message`,{

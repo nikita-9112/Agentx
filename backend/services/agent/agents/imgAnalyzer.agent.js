@@ -1,6 +1,6 @@
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { getModel } from "../config/llmModels.js"
-import fs, { stat } from "fs";
+import fs, { stat } from "fs/promises";
 import { deductCredits } from "../utils/deductCredits.js";
 
 export const imgAnalyzer = async(state) =>{
@@ -54,6 +54,6 @@ export const imgAnalyzer = async(state) =>{
     }
   }
   finally{
-    fs.unlink(state.file.path);
+    await fs.unlink(state.file.path);
   }
 }

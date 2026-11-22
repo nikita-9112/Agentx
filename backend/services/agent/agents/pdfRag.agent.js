@@ -12,7 +12,7 @@ export const pdfRag = async (state) =>{
     const pdf = new PDFParse({
       data:buffer
     })
-    const result = pdf.getText();
+    const result = await pdf.getText();
     const text = result.text;
 
     const spilliter = new RecursiveCharacterTextSplitter({
@@ -20,15 +20,18 @@ export const pdfRag = async (state) =>{
       chunkOverlap:200
     });
 
+    console.log(`the splitter is : ${spilliter}`);
     const docs =await spilliter.createDocuments([text]);
+  
     const collectionName = `pdf-${Date.now()}`;
 
-
+    console.log(`the docs is : ${docs}, and the collectionName is : ${collectionName}`);
     const store = await vectorStore(docs,collectionName);
+    console.log(`the store is : ${store}`);
 
     const relevantDocs =  await  store.similaritySearch(state.prompt,5);
 
-    const context = relevantDocs.map(d => d.pageContent).join("/n/n");
+    const context = relevantDocs.map(d => d.pageContent).join("\n\n");
 
     const llm = await getModel("pdfRag");
     const messages = [

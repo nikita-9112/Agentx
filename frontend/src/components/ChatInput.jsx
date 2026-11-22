@@ -1,4 +1,4 @@
-import { Code2, FileText, Globe2, ImageIcon, MessageSquare, Mic, Paperclip, Presentation, Send, Zap } from "lucide-react";
+import { Code2, FileText, Globe2, Image, ImageIcon, MessageSquare, Mic, Paperclip, Presentation, Send, X, Zap } from "lucide-react";
 import { useState } from "react";
 import sendMessage from "../apiConfig/sendMessage";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,6 +6,7 @@ import { addMessage, setArtifacts } from "../redux/messageSlice.js";
 import {createConversation} from "../apiConfig/createConversation.js";
 import { addConversation, setConversationTitle, setSelectConversation } from "../redux/conversationSlice";
 import { updateConversation } from "../apiConfig/updateConversation.js";
+import { useRef } from "react";
 
 
 const ChatInput = () =>{
@@ -15,6 +16,8 @@ const ChatInput = () =>{
   const {selectedConversation} = useSelector(state => state.conversation)
   const {messages} = useSelector(state => state.message);
   const dispatch = useDispatch();
+  const [selectedFile, setSelectedFile] = useState(null);
+  const fileRef = useRef(null);
 
   const handleSendMessage = async() =>{
  
@@ -37,15 +40,22 @@ const ChatInput = () =>{
         conversationId: conversation?._id ,
         agent : selAgent
       }
+
+      const formData = new FormData()
+      formData.append("prompt",value.trim());
+      formData.append("conversationId",conversation?._id)
+      formData.append("agent",selAgent.toLowerCase())
+      formData.append("file",selectedFile)
       try{
         
+        console.log(`selected file is : ${selectedFile}`);
       dispatch(addMessage({
         role:"user",
          content:value.trim()
         }));
         setValue("");
         
-        const data = await sendMessage(payload);
+        const data = await sendMessage(formData);
       
         console.log(`ai response in forntend : ${data}`);
           // 3. Add AI response to Redux 
@@ -53,6 +63,8 @@ const ChatInput = () =>{
 
           console.log(data);
           
+          setSelectedFile(null);
+          fileRef("");
 
           dispatch(addMessage({
             role: "assistant",
@@ -106,6 +118,33 @@ console.log("Artifacts count:", data?.artifacts?.length);
           })}
         </div>
 
+{/* to show selcted image of pdf */}
+        {selectedFile && 
+        <div className="my-3">
+          {console.log(`selected file is : ${URL.createObjectURL(selectedFile)}`)}
+          <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+            {
+              selectedFile?.type === "application/pdf" ?
+              <FileText size={16} className="text-red-400"/>
+              :
+              selectedFile?.type.startsWith("image/*") &&
+               <img src={URL.createObjectURL(selectedFile)} className="h-10 w-10 rounded-xl object-cover mt-3 "/>
+            }
+
+            <div>
+              <p className="text-xs text-white">
+                {selectedFile?.name}
+              </p>
+              <p className="text-[10px] text-slate-500">
+                {Math.ceil(selectedFile.size)}KB
+              </p>
+            </div>
+            <button className="ml-2">
+              <X className="text-slate-500 hover:text-white" onClick={() => {setSelectedFile(null); fileRef.current.value = ""}}/>
+            </button>
+          </div>
+        </div>
+        }
         <textarea 
         className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50" 
         placeholder="ask Anything"
@@ -117,9 +156,22 @@ console.log("Artifacts count:", data?.artifacts?.length);
         {/* attachment icons */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1">
-            <button className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-slate-400 hover:bg-white/[0.05] border border-transparent hover:border-white/[0.06] transition-all duration-150 bg-transparent cursor-pointer">
+
+          {/* for file and image input */}
+            <input  type="file" accept=".pdf, image/*" hidden ref={fileRef} onChange={(e) => {
+              const file = e.target.files[0]
+              if(file){
+                setSelectedFile(file)
+              }
+            }}/>
+
+
+            <button className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-slate-400 hover:bg-white/[0.05] border border-transparent hover:border-white/[0.06] transition-all duration-150 bg-transparent cursor-pointer"
+            onClick={() =>fileRef.current.click()}>
               <Paperclip size={16}/>
             </button>
+
+
             <button className="flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-slate-400 hover:bg-white/[0.05] border border-transparent hover:border-white/[0.06] transition-all duration-150 bg-transparent cursor-pointer">
               <Mic size={16}/>
             </button>

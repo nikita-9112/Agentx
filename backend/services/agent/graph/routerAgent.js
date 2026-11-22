@@ -8,14 +8,15 @@ export const routerAgent = async (state) =>{
       agent :state.agent
     }
   }
-
   if(state.file?.mimetype === "application/pdf"){
+    console.log("inside pdfReg.")
     return {
       ...state,
-      agent: "pdfReg"
+      agent: "pdfRag"
     }
   }
-  if(state.file?.mimetype.startsWith === "image/"){
+  if(state.file?.mimetype.startsWith("image/")){
+    console.log("inside image.")
     return {
       ...state,
       agent: "imgAnalyzer"
