@@ -2,6 +2,7 @@ import { getModel } from "../config/llmModels.js"
 import { generatePdf } from "../utils/generatePdf.js";
 import { getFromS3 } from "../utils/getFromS3.js";
 import { uploadToS3 } from "../utils/uploadToS3.js";
+import { deductCredits } from "../utils/deductCredits.js";
 
 export const pdfAgent = async (state) =>{
   try {
@@ -52,6 +53,7 @@ export const pdfAgent = async (state) =>{
     });
     const downloadUrl = await getFromS3({filename, expiresIn: 24*60*60})
 
+    await deductCredits(state.userId, "pdf");
     return {
       ...state,
       aiResponse: `

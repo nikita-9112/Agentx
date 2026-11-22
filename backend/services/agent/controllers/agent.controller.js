@@ -6,6 +6,9 @@ import { addMessage } from "../config/memory.js";
 export const agent = async (req,res) =>{
 
   try{
+    const userId = req.headers["x-user-id"]
+
+
     const {prompt, conversationId, agent} = req.body;
 
     // store message in database
@@ -19,7 +22,8 @@ export const agent = async (req,res) =>{
     const result = await graph.invoke({
       prompt,
       conversationId,
-      agent
+      agent,
+      userId,
     })
 
 // saving user message in redix

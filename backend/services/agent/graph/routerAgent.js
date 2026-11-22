@@ -50,7 +50,8 @@ export const routerAgent = async (state) =>{
   User Query: ${state.prompt}
   `
 
-  const response =  (await llm).invoke;
+  const response =  (await llm).invoke(prompt);
+  console.log(`router agent response : ${response}`);
   
   return {
     ...state, 

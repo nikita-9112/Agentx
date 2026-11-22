@@ -1,13 +1,15 @@
 import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { getModel } from "../config/llmModels.js"
 import { getMemory } from "../config/memory.js";
+import { deductCredits } from "../utils/deductCredits.js";
 
 export const chatAgent = async (state) =>{
 
   try {
-    
+
     const llm = await getModel("chat");
 
+    console.log(`inside chat agent`);
     const history = await getMemory(state.conversationId);
   
     const searchContext = state.searchResults?
@@ -55,6 +57,9 @@ export const chatAgent = async (state) =>{
     messages.push(new HumanMessage(state.prompt))
     
     const response = await llm.invoke(messages);
+
+    await deductCredits(state.userId, "chat");
+    
     return{
       ...state,
       aiResponse: response.content

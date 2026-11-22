@@ -8,6 +8,8 @@ import { getCodingResponse } from "./codingResponse.js"; // this is used for cod
 
 import { validateProject } from "./validateProject.js";
 
+import { deductCredits } from "../../utils/deductCredits.js";
+
 
 export const codingAgent = async (state) => {
   try {
@@ -42,6 +44,8 @@ export const codingAgent = async (state) => {
     
 
       console.log("Generated files:", validatedProject.files.map(file => file.name));
+
+      await deductCredits(state.userId, "coding");
       return {
         ...state,
         aiResponse: "Project generated successfully.",
@@ -63,6 +67,7 @@ export const codingAgent = async (state) => {
       state.prompt
     );
 
+    await deductCredits(state.userId, "coding");
     return {
       ...state,
       aiResponse: response,

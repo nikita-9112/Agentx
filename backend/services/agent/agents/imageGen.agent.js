@@ -2,6 +2,7 @@ import {getModel} from "../config/llmModels.js";
 import {uploadToS3} from "../utils/uploadToS3.js";
 import axios from "axios";
 import { getFromS3 } from "../utils/getFromS3.js";
+import { deductCredits } from "../utils/deductCredits.js";
 
 export const imgGenAgent = async (state) =>{
 
@@ -59,6 +60,7 @@ const downloadUrl = await getFromS3({
   expiresIn: 24 * 60 * 60
 });
 
+await deductCredits(state.userId, "imaGen");
 return{
   ...state,
   aiResponse:`

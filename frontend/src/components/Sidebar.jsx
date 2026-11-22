@@ -14,16 +14,16 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getConversations } from "../apiConfig/getConversations";
-import { createConversation } from "../apiConfig/createConversation";
 import { logout } from "../apiConfig/logout";
 
 import {
   setConversations,
-  addConversation,
   setSelectConversation
 } from "../redux/conversationSlice";
 
 import { setUserData } from "../redux/userSlice";
+import BillingDrawer from "./BillingDrawer";
+
 
 
 const Sidebar = () => {
@@ -37,6 +37,7 @@ const Sidebar = () => {
     useSelector(state => state.conversation);
 
   const { userData } = useSelector(state => state.user);
+  const [showBilling, setShowBilling] = useState(false);
 
 
   // Fetch conversations
@@ -345,6 +346,7 @@ const Sidebar = () => {
               <div className="flex gap-1">
 
                 <button
+                onClick={() =>setShowBilling(true)}
                   className="flex items-center justify-center w-7 h-7 rounded-lg text-yellow-500 hover:bg-white/[0.08]"
                   title="Credits"
                 >
@@ -368,6 +370,8 @@ const Sidebar = () => {
         </div>
 
       </div>
+
+      <BillingDrawer open={showBilling} onclose={() => setShowBilling(false)}/>
 
     </aside>
 
