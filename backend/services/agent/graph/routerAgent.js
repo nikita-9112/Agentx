@@ -9,6 +9,19 @@ export const routerAgent = async (state) =>{
     }
   }
 
+  if(state.file?.mimetype === "application/pdf"){
+    return {
+      ...state,
+      agent: "pdfReg"
+    }
+  }
+  if(state.file?.mimetype.startsWith === "image/"){
+    return {
+      ...state,
+      agent: "imgAnalyzer"
+    }
+  }
+
   const llm =  getModel("router");
   const prompt = `you are an agent router .
   Available agents:

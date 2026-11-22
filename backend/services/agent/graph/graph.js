@@ -7,6 +7,8 @@ import { pdfAgent } from "../agents/pdf.agent.js";
 import { pptAgent } from "../agents/ppt.agent.js";
 import { imgGenAgent } from "../agents/imageGen.agent.js";
 import { codingAgent } from "../agents/coding/coding.agent.js";
+import { pdfRag } from "../agents/pdfRag.agent.js";
+import { imgAnalyzer } from "../agents/imgAnalyzer.agent.js";
 
 const workflow = new StateGraph(agentState)
 
@@ -19,6 +21,8 @@ workflow.addNode("pdf", pdfAgent)
 workflow.addNode("ppt", pptAgent)
 workflow.addNode("imgGen",imgGenAgent)
 workflow.addNode("coding", codingAgent)
+workflow.addNode("pdfRag", pdfRag)
+workflow.addNode("imgAnalyzer", imgAnalyzer)
 
 // edge creation
 
@@ -49,6 +53,14 @@ workflow.addConditionalEdges("router", (state) =>{
       console.log( ` graph invoke the image gen agent`);
       return "imgGen";
 
+    case "pdfRag":
+      console.log( ` graph invoke the pdfRag  agent`);
+      return "pdfRag";
+
+    case "imgAnalyzer":
+      console.log( ` graph invoke the imgAnalyzer agent`);
+      return "imgAnalyzer";
+
     default:
       console.log( ` graph invoke the default agent`);
       return "chat"
@@ -60,7 +72,9 @@ workflow.addConditionalEdges("router", (state) =>{
   coding: "coding",
   pdf: "pdf",
   ppt: "ppt",
-  imgGen: "imgGen"
+  imgGen: "imgGen",
+  imgAnalyzer:"imgAnalyzer",
+  pdfRag:"pdfRag",
 })
 
 // for normal edges
@@ -70,6 +84,8 @@ workflow.addEdge("coding","__end__")
 workflow.addEdge("ppt","__end__")
 workflow.addEdge("pdf","__end__")
 workflow.addEdge("imgGen","__end__")
+workflow.addEdge("imgAnalyzer","__end__")
+workflow.addEdge("pdfRag","__end__")
 
 // compiling workflow
 

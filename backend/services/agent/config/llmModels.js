@@ -23,7 +23,9 @@ export const getModel = async(agent) =>{
     case "search":
       return groq;
 
-    case "coding":
+    case "coding" :
+      return gemini;
+    case "imgAnalyzer" :
       return gemini;
 
     default:
