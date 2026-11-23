@@ -62,7 +62,7 @@ const Sidebar = () => {
       getConv();
     }
 
-  }, [userData?._id, dispatch]);
+  }, [userData?.data?._id, dispatch]);
 
 
   // Create new conversation
@@ -227,7 +227,7 @@ const Sidebar = () => {
           </span>
 
           <span className="text-[10px] font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full">
-            free
+            {userData?.data?.plan || "Free"}
           </span>
 
           <button
@@ -359,7 +359,7 @@ const Sidebar = () => {
                 </p>
 
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Free Plan
+                  {`${userData?.data?.plan} ` || "Free "}
                 </p>
 
               </div>

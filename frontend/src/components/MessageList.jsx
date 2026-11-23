@@ -2,6 +2,7 @@
 import { useSelector } from "react-redux";
 import MessageBubble from "./MessageBubble";
 import LoadingAnimation from "./LoadingAnimation";
+import { useEffect, useRef } from "react";
 
 const MessageList = () => {
   const { selectedConversation } = useSelector(
@@ -13,6 +14,17 @@ const MessageList = () => {
   );
 
   
+  const bottomRef = useRef(null);
+
+  useEffect(()=>{
+    requestAnimationFrame(() =>{
+
+      bottomRef?.current.scrollIntoView({
+        behaviour:"smooth",
+        block: "end"
+      })
+    })
+  },[messages.length, isLoading])
 
 
   return (
@@ -74,6 +86,9 @@ const MessageList = () => {
         </div>
       )}
 
+      <div ref={bottomRef} >
+
+      </div>
     </div>
   );
 };
