@@ -1,22 +1,24 @@
 
 import { useSelector } from "react-redux";
 import MessageBubble from "./MessageBubble";
+import LoadingAnimation from "./LoadingAnimation";
 
 const MessageList = () => {
   const { selectedConversation } = useSelector(
     state => state.conversation
   );
 
-  let messages = useSelector(
-    state => state.message.messages
+  let {messages, isLoading} = useSelector(
+    state => state.message
   );
 
+  
 
 
   return (
     <div className="flex-1 overflow-y-auto px-6 py-6 space-y-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
-      {(!selectedConversation || messages.length === 0) ? (
+      {(!selectedConversation || messages?.length === 0) ? (
         <div className="h-full flex flex-col items-center justify-center gap-4 text-center">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-[20px] font-semibold text-slate-200 tracking-tight">
@@ -56,7 +58,7 @@ const MessageList = () => {
         </div>
       ) : (
         <div className="space-y-5">
-          {messages.map((msg, i) => (
+          {messages?.map((msg, i) => (
             <div key={msg._id || i}>
               <MessageBubble
                 role={msg.role}
@@ -65,6 +67,10 @@ const MessageList = () => {
               />
             </div>
           ))}
+
+          {isLoading && 
+            <LoadingAnimation/>
+          }
         </div>
       )}
 

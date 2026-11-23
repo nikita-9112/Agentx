@@ -2,7 +2,7 @@ import { Code2, FileText, Globe2, Image, ImageIcon, MessageSquare, Mic, Papercli
 import { useState } from "react";
 import sendMessage from "../apiConfig/sendMessage";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessage, setArtifacts } from "../redux/messageSlice.js";
+import { addMessage, setArtifacts, setIsLoading } from "../redux/messageSlice.js";
 import {createConversation} from "../apiConfig/createConversation.js";
 import { addConversation, setConversationTitle, setSelectConversation } from "../redux/conversationSlice";
 import { updateConversation } from "../apiConfig/updateConversation.js";
@@ -21,6 +21,7 @@ const ChatInput = () =>{
 
   const handleSendMessage = async() =>{
  
+    dispatch(setIsLoading(true));
       if (!value.trim() ) return;
       let conversation = selectedConversation;
 
@@ -35,20 +36,18 @@ const ChatInput = () =>{
         await updateConversation({id: conversation._id, title: value.trim()})
         dispatch(setConversationTitle({conversationId:conversation._id, title: value.trim().slice(0,40)}))
       }
-      const payload= {
-        prompt:value.trim(),
-        conversationId: conversation?._id ,
-        agent : selAgent
-      }
 
       const formData = new FormData()
       formData.append("prompt",value.trim());
       formData.append("conversationId",conversation?._id)
       formData.append("agent",selAgent.toLowerCase())
-      formData.append("file",selectedFile)
+
+      if(selectedFile){
+        formData.append("file",selectedFile)
+      }
+     
       try{
         
-        console.log(`selected file is : ${selectedFile}`);
       dispatch(addMessage({
         role:"user",
          content:value.trim()
@@ -63,8 +62,11 @@ const ChatInput = () =>{
 
           console.log(data);
           
-          setSelectedFile(null);
-          fileRef("");
+          if(selectedFile){
+            setSelectedFile(null);
+            fileRef.current.value = "";
+          }
+        
 
           dispatch(addMessage({
             role: "assistant",
@@ -73,8 +75,8 @@ const ChatInput = () =>{
 
           }));
 
-          console.log("Artifacts received from backend:", data?.artifacts);
-console.log("Artifacts count:", data?.artifacts?.length);
+          dispatch(setIsLoading(false));
+          console.log(`messages are : ${messages}`);
 
           dispatch(setArtifacts(data?.artifacts ||[]))
           
