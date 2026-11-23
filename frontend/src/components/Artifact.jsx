@@ -1,7 +1,7 @@
-import { CheckCheck, Code2, Copy, Eye, PanelRightClose, PanelRightOpen } from "lucide-react";
+import { CheckCheck, Code, Code2, Copy, Eye, PanelRightClose, PanelRightOpen, X } from "lucide-react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import {easeInOut, motion} from "motion/react";
+import {AnimatePresence, easeInOut, motion} from "motion/react";
 import Editor from "@monaco-editor/react";
 
 const Artifact = () =>{
@@ -10,6 +10,7 @@ const Artifact = () =>{
   const [activeFile, setActiveFile] = useState(0);
   const {artifacts } = useSelector(state => state.message);
   const [copyCode, setCopyCode]  = useState(false);
+  const [mobileOpen,setMobileOpen] = useState(false);
 
 
   if(artifacts.length == 0) return ;
@@ -71,26 +72,21 @@ const detectLanguage = (filename = "") =>{
 
 }
 
-console.log(`preview doc : ${previewDoc}`)
- 
-  return (
-    <motion.div 
-    initial={{width:"450"}}
-    animate={{width: collapsed? 48: 400}}
-    transition={{
-      duration:0.25,
-      ease: easeInOut
-    }}
-    className="hidden lg:flex h-full border-1 border-white/[0.06]  flex-col overflow-hidden shrink-0 text-white w-[250px]">
 
-      {!collapsed?
+
+const PanelContent = ({onclose}) =>{
+  console.log(onclose)
+  return(
+    <>
+        {!collapsed ?
       <div className="flex flex-col h-full bg-[#0d0f14]">
 
         {/* header */}
         <div className="h-14 px-4 border-b border-white/[0.06] flex items-center gap-3 shrink-0">
           <button className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer shrink-0"
-          onClick={() =>setCollapsed(true)}>
-            <PanelRightClose size={16} />
+          onClick={onclose ?? (() => setCollapsed(true))}>
+
+           { onclose ? < X size={15}/>:<PanelRightClose size={16} /> }
           </button>
           <div className="flex items-center gap-2 flex-1 min-w-0">
         
@@ -134,7 +130,7 @@ console.log(`preview doc : ${previewDoc}`)
         {/* file section */}
 
        { tab === 'code' && 
-        <div className=" h-auto flex border-b border-white/[0.06] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
+        <div className=" h-full flex border-b border-white/[0.06] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
           {
             artifacts[0]?.files?.map((f, i) =>(
               <button
@@ -158,7 +154,7 @@ console.log(`preview doc : ${previewDoc}`)
           initial={{opacity:0}}
           animate={{opacity:0.8}}
           transition={{duration:0.5}}
-          className="w-full h-full text-white"
+          className="w-full h-[100vh] text-white"
           >
             <iframe title="preview" srcDoc={previewDoc} sandbox="allow-scripts" className="w-full h-full bg-red text-white"/>
           </motion.div>
@@ -169,7 +165,7 @@ console.log(`preview doc : ${previewDoc}`)
           transition={{duration:0.5}}
           className="w-full h-full text-white"
           >
-            <div className="h-full">
+            <div className="h-[100vh]">
               <Editor 
               theme="vs-dark"
               language={detectLanguage(file?.name)}
@@ -182,6 +178,7 @@ console.log(`preview doc : ${previewDoc}`)
         </div>
       </div>
       :
+      // during right panel  close
       <div 
       className="hidden lg:flex h-full border-l border-white/[0.06] bg-[#0d0f14] flex-col items-center py-4 gap-3 shrink-0">
           <button className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer shrink-0"
@@ -202,7 +199,56 @@ console.log(`preview doc : ${previewDoc}`)
        
       </div>
       }
+    </>
+  )
+}
+ 
+  return (
+    <>
+
+    <button onClick={() => setMobileOpen(true)} className="lg:hidden fixed bottom-24 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[12px] font-medium shadow-lg shadow-indigo-500/20 border-none cursor-pointer transition-colors duration-150">
+      <Code2 size={13} />
+      View Code
+    </button>
+
+<AnimatePresence>
+  {mobileOpen &&
+
+  <>
+    <motion.div className="lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity:0 }}
+    transition={{ duration:0.2 }}
+    onClick={() => setMobileOpen(false)} /> 
+
+    <motion.div 
+    initial={{x:"100%"}}
+    animate={{x:0}}
+    exit={{opacity:0}}
+    transition={{duration:0.25, ease: "easeInOut",}}
+    className="lg:hidden fixed insert-y-0 right-0 z-50 w-[88vw] max-w-[420px]">
+      <PanelContent onclose={() => setMobileOpen(false)} />
     </motion.div>
+  </>
+
+    
+ }
+</AnimatePresence>
+
+    <motion.div 
+    initial={{width:"450"}}
+    animate={{width: collapsed? 48: 400}}
+    transition={{
+      duration:0.25,
+      ease: easeInOut
+    }}
+    className="hidden lg:flex h-full border-1 border-white/[0.06]  flex-col overflow-hidden shrink-0 text-white w-[250px]">
+
+   
+      <PanelContent />
+    </motion.div>
+    </>
   )
 }
 
