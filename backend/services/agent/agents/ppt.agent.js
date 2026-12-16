@@ -4,10 +4,12 @@ import { generatePPT } from "../utils/generatePPT.js";
 import { uploadToS3 } from "../utils/uploadToS3.js";
 import { getFromS3 } from "../utils/getFromS3.js";
 import { deductCredits } from "../utils/deductCredits.js";
+import { checkAgentLimit } from "../config/agentLimit.js";
 
 export const pptAgent = async (state) =>{
   try {
     
+    await checkAgentLimit(state.userId, "ppt");
     const llm = await getModel("ppt");
 
     const prompt = `
@@ -89,7 +91,7 @@ export const pptAgent = async (state) =>{
     console.log(`error in ppt.agent.js file : ${error}`) ;
     return{
       ...state,
-      aiResponse:" ❌ Failed to generate ppt. "
+      aiResponse:error.data.message ||" ❌ Failed to generate ppt. "
     }
   }
 }

@@ -16,6 +16,18 @@ app.use(express.json());
 
 
 app.use("/", router);
+
+app.use((error, req,res, next)=>{
+  console.log(error);
+
+  if(error.status){
+
+    return res.status(error.status).json(error.data);
+  }
+
+  return res.status(500).json({message: `agent error : ${err}`})
+
+})
 app.get("/", (req, res) => {
   res.send("Hello from agent servicess");
 });

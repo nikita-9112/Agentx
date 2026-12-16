@@ -9,12 +9,14 @@ import { getCodingResponse } from "./codingResponse.js"; // this is used for cod
 import { validateProject } from "./validateProject.js";
 
 import { deductCredits } from "../../utils/deductCredits.js";
+import { checkAgentLimit } from "../../config/agentLimit.js";
 
 
 export const codingAgent = async (state) => {
   try {
 
 
+    await checkAgentLimit(state.userId, "coding");
     // 1. Get the required models
     const intentLLM = await getModel("intent"); // give as normal llm
     const codingLLM = await getModel("coding"); // give as coding llm
@@ -76,10 +78,11 @@ export const codingAgent = async (state) => {
 
   } catch (error) {
     console.error("Coding Agent Error:", error);
+    
 
     return {
       ...state,
-      aiResponse: "Sorry, I encountered an error while processing your coding request. Please try again.",
+      aiResponse: error.data.message ||"Sorry, I encountered an error while processing your coding request. Please try again.",
       artifacts: [],
       error: error.message,
     };

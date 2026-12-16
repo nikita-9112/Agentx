@@ -8,6 +8,7 @@ import { deductCredits } from "../utils/deductCredits.js";
 
 export const pdfRag = async (state) =>{
   try {
+    console.log("inside pdf rag agent");
     const buffer = fs.readFileSync(state.file.path);
     const pdf = new PDFParse({
       data:buffer
@@ -63,7 +64,7 @@ export const pdfRag = async (state) =>{
 
     return{
       ...state,
-      aiResponse:"Failed to analyze the PDF."
+      aiResponse:error.data.message ||"Failed to analyze the PDF."
     }
   }finally{
 

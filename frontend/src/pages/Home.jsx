@@ -83,7 +83,7 @@ const Home = () => {
      <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 px-4 py-10  w-full max-w-md bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl ">
 
         {/* Logo */}
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-3">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
             <svg
               className="w-7 h-7 text-white"
@@ -103,9 +103,8 @@ const Home = () => {
 
         {/* Heading */}
         <div className="text-center mb-8">
-          <p className="text-blue-400 text-sm font-semibold tracking-widest uppercase mb-3">
-            Welcome
-          </p>
+          <img src="/AgentX.png" className="w-[100px] mx-auto"/>
+
 
           <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Welcome Back

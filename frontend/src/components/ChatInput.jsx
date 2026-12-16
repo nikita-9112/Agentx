@@ -14,7 +14,7 @@ const ChatInput = () =>{
   const [value, setValue] = useState("");
   const [selAgent, setSelAgent]  = useState("auto")
   const {selectedConversation} = useSelector(state => state.conversation)
-  const {messages} = useSelector(state => state.message);
+  const {messages, isLoading} = useSelector(state => state.message);
   const dispatch = useDispatch();
   const [selectedFile, setSelectedFile] = useState(null);
   const fileRef = useRef(null);
@@ -43,7 +43,9 @@ const ChatInput = () =>{
       formData.append("agent",selAgent.toLowerCase())
 
       if(selectedFile){
-        formData.append("file",selectedFile)
+        console.log(selectedFile);
+        formData.append("file",selectedFile);
+        console.log(formData);
       }
      
       try{
@@ -56,7 +58,7 @@ const ChatInput = () =>{
         
         const data = await sendMessage(formData);
       
-        console.log(`ai response in forntend : ${data}`);
+        console.log(`ai response in frontend : ${data}`);
           // 3. Add AI response to Redux 
         if (data) {
 
@@ -153,6 +155,12 @@ const ChatInput = () =>{
         rows={3}
         onChange={(e) =>setValue(e.target.value)}
         value={value}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            handleSendMessage();
+          }
+        }}
         />
         
         {/* attachment icons */}
@@ -179,7 +187,7 @@ const ChatInput = () =>{
             </button>
           </div>
           <button 
-          disabled={!value.trim()}
+          disabled={!value.trim() || isLoading}
           onClick={handleSendMessage}
           className={`flex items-center justify-center w-8 h-8 rounded-lg border-none cursor-pointer transition-all duration-150 ${value.trim()? "bg-linear-to-br from-indigo-500 to-violet-700 hover:opacity-90 text-white ":" bg-white/[0.05] text-slate-600  cursor-not-allowed "} `}>
             <Send size={13}/>

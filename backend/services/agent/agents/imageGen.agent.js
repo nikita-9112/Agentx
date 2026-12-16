@@ -4,10 +4,13 @@ import axios from "axios";
 import { getFromS3 } from "../utils/getFromS3.js";
 import { deductCredits } from "../utils/deductCredits.js";
 
+import { checkAgentLimit } from "../config/agentLimit.js";
+
 export const imgGenAgent = async (state) =>{
 
   try {
     
+    await checkAgentLimit(state.userId, "image");
     const llm = await getModel("image");
 
 const res = await llm.invoke(`
@@ -76,7 +79,7 @@ return{
     console.log(`image generation error in imageGen.agent.js file : ${error}`);
     return{
       ...state,
-      aiResponse:" ❌ Failed to generate Image. "
+      aiResponse:error.data.message ||" ❌ Failed to generate Image. "
     }
   }
   

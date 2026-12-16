@@ -2,11 +2,13 @@ import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages
 import { getModel } from "../config/llmModels.js"
 import { getMemory } from "../config/memory.js";
 import { deductCredits } from "../utils/deductCredits.js";
+import { checkAgentLimit } from "../config/agentLimit.js";
 
 export const chatAgent = async (state) =>{
 
   try {
 
+    await checkAgentLimit(state.userId, "chat")
     const llm = await getModel("chat");
 
     console.log(`inside chat agent`);
@@ -69,7 +71,7 @@ export const chatAgent = async (state) =>{
     console.log(`image generation error in chat.agent.js file : ${error}`);
     return{
       ...state,
-      aiResponse:" ❌ Failed to generate Response. "
+      aiResponse:error.data.message ||" ❌ Failed to generate Response. "
     }
   }
 

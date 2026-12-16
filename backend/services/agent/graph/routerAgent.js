@@ -2,12 +2,7 @@ import { getModel } from "../config/llmModels.js"
 
 export const routerAgent = async (state) =>{
 
-  if(state.agent  && state.agent !== 'auto'){
-    return   {
-      ...state, 
-      agent :state.agent
-    }
-  }
+ 
   if(state.file?.mimetype === "application/pdf"){
     console.log("inside pdfReg.")
     return {
@@ -20,6 +15,12 @@ export const routerAgent = async (state) =>{
     return {
       ...state,
       agent: "imgAnalyzer"
+    }
+  }
+  if(state.agent  && state.agent !== 'auto'){
+    return   {
+      ...state, 
+      agent :state.agent
     }
   }
 

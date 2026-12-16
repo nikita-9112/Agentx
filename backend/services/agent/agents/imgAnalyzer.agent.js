@@ -50,7 +50,7 @@ export const imgAnalyzer = async(state) =>{
     console.log(`error in imgAnalyzer.agent.js file : ${error}`);
     return {
       ...state,
-      aiResponse: "Failed to analyze the image."
+      aiResponse:error.data.message || "Failed to analyze the image."
     }
   }
   finally{

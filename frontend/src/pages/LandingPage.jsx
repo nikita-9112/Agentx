@@ -8,6 +8,7 @@ const agents = [
     description: "Think, brainstorm, learn and get intelligent answers to anything.",
     color: "violet",
     tag: "CONVERSATIONAL AI",
+    upcoming:false
   },
   {
     icon: "⌕",
@@ -15,6 +16,7 @@ const agents = [
     description: "Explore the web, discover information and find real answers.",
     color: "blue",
     tag: "WEB INTELLIGENCE",
+    upcoming:false
   },
   {
     icon: "</>",
@@ -22,6 +24,7 @@ const agents = [
     description: "Generate code, debug errors and build projects faster.",
     color: "cyan",
     tag: "DEVELOPER TOOLS",
+    upcoming:false
   },
   {
     icon: "▧",
@@ -29,6 +32,7 @@ const agents = [
     description: "Turn your ideas and imagination into beautiful visuals.",
     color: "pink",
     tag: "CREATIVE STUDIO",
+    upcoming:true
   },
   {
     icon: "▤",
@@ -36,6 +40,7 @@ const agents = [
     description: "Transform your ideas into structured, downloadable documents.",
     color: "orange",
     tag: "DOCUMENT AI",
+    upcoming:true
   },
   {
     icon: "▥",
@@ -43,6 +48,7 @@ const agents = [
     description: "Create professional presentations with AI-generated content.",
     color: "green",
     tag: "SLIDE GENERATOR",
+    upcoming:true
   },
 ];
 
@@ -77,16 +83,36 @@ const LandingPage = ({ onEnter }) => {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center shadow-lg shadow-violet-500/20">
-              <span className="text-xl font-bold">✦</span>
+              <span className="text-xl font-bold">
+              <svg
+              className="w-5 h-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"
+              />
+            </svg>
+              </span>
             </div>
 
-            <div>
+            {/* <div>
               <h1 className="font-semibold text-[17px] tracking-tight">
                 MultiAgent<span className="text-violet-400"> AI</span>
               </h1>
               <p className="text-[10px] tracking-[2px] text-gray-500 uppercase">
                 Intelligence, unified.
               </p>
+            </div>
+          </div> */}
+            <div>
+              <h1 className="font-semibold text-[17px] tracking-tight">
+                <img src="/AgentX.png" className="w-[100px]"/>
+              </h1>
             </div>
           </div>
 
@@ -145,7 +171,7 @@ const LandingPage = ({ onEnter }) => {
           {/* Description */}
           <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mt-7 leading-8">
             Meet your AI-powered workspace. Chat, search, code, create images
-            and build documents — all with intelligent agents working in one place.
+            and build documents - all with intelligent agents working in one place.
           </p>
 
           {/* CTA */}
@@ -169,7 +195,21 @@ const LandingPage = ({ onEnter }) => {
           </div>
 
           <div className="flex items-center justify-center gap-2 mt-7 text-xs text-gray-500">
-            <span className="text-emerald-400">✦</span>
+            <span className="text-emerald-400">
+            <svg
+              className="w-5 h-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"
+              />
+            </svg>
+            </span>
             Multiple specialized agents. One seamless experience.
           </div>
         </div>
@@ -363,7 +403,15 @@ const LandingPage = ({ onEnter }) => {
                     </div>
 
                     <span className="text-xs text-gray-700 font-mono">
-                      0{index + 1}
+                      {!agent.upcoming &&
+                       <span>
+                        0{index + 1}
+                      </span>}
+                     
+                      {agent.upcoming && 
+                      <div className="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border transition-all  cursor-pointer bg-gradient-to-r from-indigo-500 to-violet-600 text-white border-transparent shadow-[0_1px_8px_rgba(99,102,241,.35)] ">
+                        upcoming
+                      </div>}
                     </span>
                   </div>
 
@@ -490,7 +538,19 @@ const LandingPage = ({ onEnter }) => {
 
           <div className="relative">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-400/10 text-violet-300 text-xl mb-6">
-              ✦
+            <svg
+              className="w-5 h-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"
+              />
+            </svg>
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -523,11 +583,23 @@ const LandingPage = ({ onEnter }) => {
 
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center text-xs">
-              ✦
+            <svg
+              className="w-5 h-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"
+              />
+            </svg>
             </div>
 
             <span className="text-sm text-gray-400">
-              MultiAgent AI
+            <img src="/AgentX.png" className="w-[100px]"/>
             </span>
           </div>
 
@@ -535,9 +607,6 @@ const LandingPage = ({ onEnter }) => {
             Built to bring intelligence together. © 2026
           </p>
 
-          <p className="text-xs text-gray-600">
-            Powered by AI
-          </p>
 
         </div>
       </footer>

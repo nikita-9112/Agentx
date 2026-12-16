@@ -1,5 +1,5 @@
-import { CheckCheck, Code, Code2, Copy, Eye, PanelRightClose, PanelRightOpen, X } from "lucide-react";
-import { useState } from "react";
+import { CheckCheck, Code2, Copy, Eye, PanelRightClose, PanelRightOpen, X } from "lucide-react";
+import { useState , useEffect} from "react";
 import { useSelector } from "react-redux";
 import {AnimatePresence, easeInOut, motion} from "motion/react";
 import Editor from "@monaco-editor/react";
@@ -7,15 +7,18 @@ import Editor from "@monaco-editor/react";
 const Artifact = () =>{
   const [collapsed, setCollapsed] = useState(false);
   const [tab, setTab] = useState("code");
+  const [artifactWidth, setArtifactWidth] = useState(400);
+  const [isResizing, setIsResizing] = useState(false);
+
   const [activeFile, setActiveFile] = useState(0);
   const {artifacts } = useSelector(state => state.message);
   const [copyCode, setCopyCode]  = useState(false);
   const [mobileOpen,setMobileOpen] = useState(false);
 
 
-  if(artifacts.length == 0) return ;
+
  
-  const file =  artifacts[0].files[activeFile]
+  const file =  artifacts[0]?.files[activeFile];
 
 
   const htmlfile = artifacts[0]?.files?.find(f => f.name === "index.html");
@@ -72,10 +75,32 @@ const detectLanguage = (filename = "") =>{
 
 }
 
+useEffect(() => {
+  if (!isResizing) return;
 
+  const handleMouseMove = (e) => {
+    const newWidth = window.innerWidth - e.clientX;
+
+    setArtifactWidth(Math.min(800, Math.max(300, newWidth)));
+  };
+
+  const handleMouseUp = () => {
+    setIsResizing(false);
+  };
+
+  window.addEventListener("mousemove", handleMouseMove);
+  window.addEventListener("mouseup", handleMouseUp);
+
+  return () => {
+    window.removeEventListener("mousemove", handleMouseMove);
+    window.removeEventListener("mouseup", handleMouseUp);
+  };
+}, [isResizing]);
+
+
+if(artifacts.length == 0) return ;
 
 const PanelContent = ({onclose}) =>{
-  console.log(onclose)
   return(
     <>
         {!collapsed ?
@@ -130,7 +155,7 @@ const PanelContent = ({onclose}) =>{
         {/* file section */}
 
        { tab === 'code' && 
-        <div className=" h-full flex border-b border-white/[0.06] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
+        <div className="  flex border-b border-white/[0.06] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
           {
             artifacts[0]?.files?.map((f, i) =>(
               <button
@@ -237,15 +262,19 @@ const PanelContent = ({onclose}) =>{
 </AnimatePresence>
 
     <motion.div 
-    initial={{width:"450"}}
-    animate={{width: collapsed? 48: 400}}
+    initial={{width:"400"}}
+    animate={{ width: collapsed ? 48 : artifactWidth }}
     transition={{
       duration:0.25,
       ease: easeInOut
     }}
-    className="hidden lg:flex h-full border-1 border-white/[0.06]  flex-col overflow-hidden shrink-0 text-white w-[250px]">
-
-   
+    className="hidden lg:flex relative h-full border border-white/[0.06] flex-col overflow-hidden shrink-0 text-white">
+      {!collapsed && (
+        <div
+          onMouseDown={() => setIsResizing(true)}
+          className="absolute left-0 top-0 h-full w-1 cursor-col-resize z-50 bg-indigo-500"
+        />
+      )}
       <PanelContent />
     </motion.div>
     </>
